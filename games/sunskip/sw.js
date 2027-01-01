@@ -1,16 +1,16 @@
 const root=self.registration.scope
 const prefix='sunskip-'+new URL(root).pathname+'-'
-const cacheName=prefix+'0e6e5f11ccfa3c5a'
+const cacheName=prefix+'3598e8990e5370d6'
 const files=['index.html','app.webmanifest','icon-48.png','icon-180.png','icon-192.png','icon-512.png']
 const url=name=>new URL(name,root).href
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const bucket=await caches.open(cacheName)
  await Promise.all(files.map(async name=>{
-  const response=await fetch(url(name)+'?release=0e6e5f11ccfa3c5a',{cache:'no-store'})
+  const response=await fetch(url(name)+'?release=3598e8990e5370d6',{cache:'no-store'})
   if(!response.ok)throw Error('Missing '+name)
   if(name==='index.html'){
    const digest=await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer())
-   if(Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')!=='1714cc5315495ad7d1580a65e301c68a9e9d149e77aff294f0fd472a716c3a70')throw Error('Unexpected game version')
+   if(Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')!=='26a5e7e9e85df53b768c853dd6902bd23ec3055d6100d28655b977beeae25eff')throw Error('Unexpected game version')
   }
   await bucket.put(url(name),response)
  }))
