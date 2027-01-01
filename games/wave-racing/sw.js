@@ -1,6 +1,6 @@
 const root = self.registration.scope;
 const prefix = "wave-racing-" + new URL(root).pathname + "-";
-const cacheName = prefix + "276c6bc388870a";
+const cacheName = prefix + "f96e724d0c379e";
 const files = [
   "index.html",
   "app.webmanifest",
@@ -16,7 +16,7 @@ self.addEventListener("install", (event) =>
       const bucket = await caches.open(cacheName);
       await Promise.all(
         files.map(async (name) => {
-          const response = await fetch(url(name) + "?release=276c6bc388870a", {
+          const response = await fetch(url(name) + "?release=f96e724d0c379e", {
             cache: "no-store",
           });
           if (!response.ok) throw Error("Missing " + name);
@@ -28,7 +28,7 @@ self.addEventListener("install", (event) =>
             if (
               Array.from(new Uint8Array(digest), (n) =>
                 n.toString(16).padStart(2, "0"),
-              ).join("") !== "276c6bc388870ac7fcf245d24567dd88aa9ea1166101c66e4a2f6ee3193c9498"
+              ).join("") !== "f96e724d0c379e4b304e222a9f815734894e7cbcc50b7873b5f8fc425948ea62"
             )
               throw Error("Unexpected game version");
           }
